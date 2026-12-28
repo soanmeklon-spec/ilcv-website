@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Stock Market News & Charts — ILCV</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097156059504037" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col theme-paper">
+  <div id="sharedHeader"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold mb-1">🇮🇳 NSE / BSE Market Pulse</span>
+        <h1 class="text-2xl font-extrabold text-slate-900">Indian Stock Market News & Charts</h1>
+      </div>
+      <div class="flex gap-2">
+        <a href="forex.html" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">💱 Switch to Forex</a>
+        <a href="index.html" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">← Jobs</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <button onclick="loadIndianChart('NSE:NIFTY')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300">NIFTY 50</button>
+        <button onclick="loadIndianChart('BSE:SENSEX')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">SENSEX</button>
+        <button onclick="loadIndianChart('NSE:BANKNIFTY')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">BANK NIFTY</button>
+        <button onclick="loadIndianChart('NSE:RELIANCE')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">RELIANCE</button>
+        <button onclick="loadIndianChart('NSE:TCS')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">TCS</button>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="https://www.moneycontrol.com/markets/indian-indices/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200">Moneycontrol Indices ↗</a>
+        <a href="https://www.nseindia.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">NSE India ↗</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-xs">
+      <iframe id="indianChartFrame" src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=15&theme=light&style=1&timezone=Asia%2FKolkata&locale=en" class="w-full h-[460px] rounded-xl border-0" loading="lazy"></iframe>
+    </div>
+
+    <div class="bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-3 text-center">
+      <div class="text-[10px] font-bold tracking-widest text-slate-400 uppercase">Advertisement</div>
+      <div class="text-xs text-slate-500">Indian Stock Market Sponsored Banner</div>
+    </div>
+
+    <div id="indianNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <div id="sharedFooter"></div>
+  <script src="shared.js"></script>
+  <script>
+    function loadIndianChart(symbol) {
+      document.getElementById('indianChartFrame').src = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(symbol)}&interval=15&theme=light&style=1&timezone=Asia%2FKolkata&locale=en`;
+    }
+    const INDIAN_NEWS = [
+      { tag: 'Market Live', source: 'Moneycontrol', title: 'NIFTY 50 & SENSEX Live Market Pulse, Sector Movers & Buzzing Stocks', desc: 'Track top gainers, losers, FII/DII data and intraday market commentary.', url: 'https://www.moneycontrol.com/markets/indian-indices/' },
+      { tag: 'NSE Updates', source: 'NSE India', title: 'Live Indices, Option Chain & Corporate Announcements', desc: 'Official National Stock Exchange market statistics, IPO listings and circulars.', url: 'https://www.nseindia.com' },
+      { tag: 'Business News', source: 'Economic Times', title: 'Earnings, RBI Policy & Indian Share Market Headlines', desc: 'Daily equity, banking, mutual fund and economy news tailored for Indian investors.', url: 'https://economictimes.indiatimes.com/markets' }
+    ];
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSharedLayout('indian');
+      document.getElementById('indianNewsGrid').innerHTML = INDIAN_NEWS.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="news-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-bold mb-2"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">${item.tag}</span><span class="text-slate-400">${item.source}</span></div>
+            <h3 class="font-extrabold text-slate-900 text-sm leading-snug mb-1.5">${item.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="text-xs font-bold text-blue-600 pt-2 border-t border-slate-100">Read Market News ↗</div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
