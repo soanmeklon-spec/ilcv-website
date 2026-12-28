@@ -285,7 +285,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
                 <circle cx="12" cy="11" r="2" />
               </svg>
-              <input id="searchLocation" type="text" oninput="resetPaginationAndRender()" placeholder="Enter location" class="w-full text-sm outline-none bg-transparent placeholder-slate-400" />
+              <input id="searchLocation" list="indiaLocationsList" type="text" oninput="resetPaginationAndRender()" placeholder="City / District / Village" class="w-full text-sm outline-none bg-transparent placeholder-slate-400" />
+              <datalist id="indiaLocationsList"></datalist>
             </div>
 
             <button onclick="resetPaginationAndRender()" class="px-6 py-2.5 rounded-xl sm:rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition shrink-0">
@@ -1475,18 +1476,38 @@
       sel.innerHTML = ALL_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
-    function addContactRow() {
-      const container = document.getElementById('pjContactsContainer');
-      const row = document.createElement('div');
-      row.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 contact-row relative';
-      row.innerHTML = `
-        <input type="text" placeholder="Person Name" class="contact-name w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
-        <div class="flex gap-2">
-          <input type="tel" placeholder="Mobile Number" class="contact-phone w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
-          <button type="button" onclick="this.closest('.contact-row').remove()" class="px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs shrink-0">✕</button>
-        </div>
-      `;
-      container.appendChild(row);
+    const INDIA_BASE_LOCATIONS = [
+      // All 28 States & 8 UTs
+      'Gujarat', 'Maharashtra', 'Rajasthan', 'Madhya Pradesh', 'Karnataka', 'Tamil Nadu',
+      'Telangana', 'Andhra Pradesh', 'Kerala', 'Uttar Pradesh', 'Haryana', 'Punjab',
+      'Bihar', 'West Bengal', 'Odisha', 'Assam', 'Jharkhand', 'Chhattisgarh',
+      'Uttarakhand', 'Goa', 'Himachal Pradesh', 'Tripura', 'Meghalaya', 'Manipur',
+      'Nagaland', 'Arunachal Pradesh', 'Mizoram', 'Sikkim',
+      'Delhi', 'New Delhi', 'Chandigarh', 'Jammu & Kashmir', 'Ladakh', 'Puducherry',
+      // Major Cities, Districts & Towns
+      'Rajkot', 'Ahmedabad', 'Surat', 'Vadodara', 'Jamnagar', 'Bhavnagar', 'Gandhinagar', 'Morbi',
+      'Gondal', 'Jetpur', 'Wankaner', 'Junagadh', 'Anand', 'Nadiad', 'Bharuch', 'Vapi', 'Valsad',
+      'Mehsana', 'Bhuj', 'Porbandar', 'Navsari', 'Veraval', 'Godhra', 'Palanpur', 'Surendranagar',
+      'Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Thane', 'Navi Mumbai', 'Aurangabad', 'Solapur', 'Kolhapur',
+      'Bengaluru', 'Mysuru', 'Hubli', 'Mangaluru', 'Hyderabad', 'Warangal', 'Visakhapatnam', 'Vijayawada',
+      'Chennai', 'Coimbatore', 'Madurai', 'Trichy', 'Salem', 'Kochi', 'Thiruvananthapuram', 'Kozhikode',
+      'Noida', 'Gurugram', 'Faridabad', 'Ghaziabad', 'Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala',
+      'Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Ajmer', 'Bikaner', 'Indore', 'Bhopal', 'Gwalior', 'Jabalpur',
+      'Kolkata', 'Howrah', 'Siliguri', 'Lucknow', 'Kanpur', 'Agra', 'Varanasi', 'Prayagraj', 'Meerut',
+      'Patna', 'Gaya', 'Ranchi', 'Jamshedpur', 'Bhubaneswar', 'Cuttack', 'Rourkela', 'Guwahati', 'Raipur', 'Dehradun', 'Shimla', 'Srinagar', 'Panaji'
+    ];
+
+    function populateLocationDatalist() {
+      const dl = document.getElementById('indiaLocationsList');
+      if (!dl) return;
+      const set = new Set(INDIA_BASE_LOCATIONS);
+      // Dynamically include every city / town / village present in live jobs
+      getJobs().forEach(j => {
+        if (!j.location) return;
+        const primary = String(j.location).split(',')[0].trim();
+        if (primary && primary.length > 1) set.add(primary);
+      });
+      dl.innerHTML = Array.from(set).sort().map(loc => `<option value="${loc}"></option>`).join('');
     }
 
     function getContactEntries() {
@@ -1917,6 +1938,7 @@
       applySocialLinks();
       updateSavedBadge();
       populateCategoryDropdown();
+      populateLocationDatalist();
       renderCategoryFilters();
       renderJobs();
       loadJobsFromBackend();
