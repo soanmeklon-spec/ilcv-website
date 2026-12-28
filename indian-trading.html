@@ -24,11 +24,12 @@
 
     <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-2 text-xs font-bold">
-        <button onclick="loadIndianChart('NSE:NIFTY')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300">NIFTY 50</button>
-        <button onclick="loadIndianChart('BSE:SENSEX')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">SENSEX</button>
-        <button onclick="loadIndianChart('NSE:BANKNIFTY')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">BANK NIFTY</button>
-        <button onclick="loadIndianChart('NSE:RELIANCE')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">RELIANCE</button>
-        <button onclick="loadIndianChart('NSE:TCS')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">TCS</button>
+        <button onclick="loadIndianChart('FX_IDC:USDINR', 'https://www.tradingview.com/symbols/NSE-NIFTY/')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300">USD / INR (Live)</button>
+        <button onclick="loadIndianChart('TVC:UKOIL', 'https://www.tradingview.com/symbols/BSE-SENSEX/')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">Crude Oil</button>
+        <button onclick="loadIndianChart('OANDA:XAUUSD', 'https://www.tradingview.com/symbols/XAUUSD/')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900">Gold (Global)</button>
+        <a href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">NIFTY 50 Chart ↗</a>
+        <a href="https://www.tradingview.com/chart/?symbol=BSE%3ASENSEX" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">SENSEX Chart ↗</a>
+        <a href="https://www.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800">BANK NIFTY ↗</a>
       </div>
       <div class="flex flex-wrap gap-2 text-xs font-semibold">
         <a href="https://www.moneycontrol.com/markets/indian-indices/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200">Moneycontrol Indices ↗</a>
@@ -36,8 +37,12 @@
       </div>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-xs">
-      <iframe id="indianChartFrame" src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=15&theme=light&style=1&timezone=Asia%2FKolkata&locale=en" class="w-full h-[460px] rounded-xl border-0" loading="lazy"></iframe>
+    <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-xs space-y-2">
+      <div class="flex items-center justify-between px-1 text-[11px] text-slate-500">
+        <span>Note: NSE/BSE restricts direct iframe embedding on free plans. Use the live USD/INR, Gold & Crude chart below or tap NIFTY / SENSEX above.</span>
+        <a id="openTvDirectLink" href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 hover:underline shrink-0 ml-2">Open NIFTY on TradingView ↗</a>
+      </div>
+      <iframe id="indianChartFrame" src="https://s.tradingview.com/widgetembed/?symbol=FX_IDC%3AUSDINR&interval=60&theme=light&style=1&timezone=Asia%2FKolkata&locale=en" class="w-full h-[460px] rounded-xl border-0" loading="lazy"></iframe>
     </div>
 
     <div class="bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-3 text-center">
@@ -51,8 +56,11 @@
   <div id="sharedFooter"></div>
   <script src="shared.js"></script>
   <script>
-    function loadIndianChart(symbol) {
-      document.getElementById('indianChartFrame').src = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(symbol)}&interval=15&theme=light&style=1&timezone=Asia%2FKolkata&locale=en`;
+    function loadIndianChart(symbol, directUrl) {
+      document.getElementById('indianChartFrame').src = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(symbol)}&interval=60&theme=light&style=1&timezone=Asia%2FKolkata&locale=en`;
+      if (directUrl) {
+        document.getElementById('openTvDirectLink').href = directUrl;
+      }
     }
     const INDIAN_NEWS = [
       { tag: 'Market Live', source: 'Moneycontrol', title: 'NIFTY 50 & SENSEX Live Market Pulse, Sector Movers & Buzzing Stocks', desc: 'Track top gainers, losers, FII/DII data and intraday market commentary.', url: 'https://www.moneycontrol.com/markets/indian-indices/' },
