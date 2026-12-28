@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job News, ePapers & Live TV — ILCV</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8097156059504037" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col theme-paper">
+  <div id="sharedHeader"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold mb-1">📰 All-India Job News Hub</span>
+        <h1 class="text-2xl font-extrabold text-slate-900">India Job News, ePapers & Live TV</h1>
+      </div>
+      <a href="index.html" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">← Back to Jobs</a>
+    </div>
+
+    <!-- ePaper Links Bar -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+      <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">📄 Today's Newspaper ePapers (Click to Read)</div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="https://epaper.timesgroup.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white border border-slate-200 transition">Times of India ↗</a>
+        <a href="https://epaper.bhaskar.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-600 hover:text-white border border-slate-200 transition">Dainik Bhaskar ↗</a>
+        <a href="https://www.divyabhaskar.co.in/epaper/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-600 hover:text-white border border-slate-200 transition">Divya Bhaskar (Guj) ↗</a>
+        <a href="https://epaper.gujaratsamachar.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white border border-slate-200 transition">Gujarat Samachar ↗</a>
+        <a href="https://www.sandesh.com/epaper" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-red-600 hover:text-white border border-slate-200 transition">Sandesh ePaper ↗</a>
+        <a href="https://epaper.hindustantimes.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white border border-slate-200 transition">Hindustan Times ↗</a>
+        <a href="https://epaper.thehindu.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-800 hover:text-white border border-slate-200 transition">The Hindu ↗</a>
+        <a href="https://epaper.indianexpress.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-700 hover:text-white border border-slate-200 transition">Indian Express ↗</a>
+      </div>
+    </div>
+
+    <!-- Advertisement Slot -->
+    <div class="bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-3 text-center">
+      <div class="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-0.5">Advertisement</div>
+      <div class="text-xs text-slate-500 font-medium">Job News & ePapers Sponsored Banner</div>
+    </div>
+
+    <!-- Live Short Mix News + Audio Reader + Live TV Box -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-slate-900 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold text-amber-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-dot"></span>
+            LIVE SHORT NEWS (ALL-INDIA + JOBS + MARKET MIX)
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="speakCurrentLiveNews()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🔊 Listen News</button>
+            <button onclick="stopSpeakingNews()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">⏹ Stop</button>
+          </div>
+        </div>
+        <div id="liveShortNewsText" class="text-sm sm:text-base font-medium leading-relaxed text-slate-100 min-h-[60px]"></div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span id="liveNewsCounter">Headline 1 / 5</span>
+          <button onclick="nextLiveShortNews()" class="text-amber-300 hover:text-amber-200 font-bold">Next Headline →</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-red-600 pulse-dot"></span> Live TV & YouTube News
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <a href="https://www.youtube.com/@aajtak/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-800"><span class="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center text-[10px]">YT</span><span class="truncate">Aaj Tak Live</span></a>
+          <a href="https://www.youtube.com/@ABPNews/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-800"><span class="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center text-[10px]">YT</span><span class="truncate">ABP News</span></a>
+          <a href="https://www.youtube.com/@TV9GujaratiLive/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800"><span class="w-6 h-6 rounded-lg bg-orange-600 text-white flex items-center justify-center text-[10px]">TV</span><span class="truncate">TV9 Gujarati</span></a>
+          <a href="https://www.youtube.com/@ndtvindia/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800"><span class="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center text-[10px]">YT</span><span class="truncate">NDTV India</span></a>
+          <a href="https://www.youtube.com/@cnbcawaaz/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800"><span class="w-6 h-6 rounded-lg bg-blue-700 text-white flex items-center justify-center text-[10px]">TV</span><span class="truncate">CNBC Awaaz</span></a>
+          <a href="https://www.youtube.com/@ZeeBusiness/live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800"><span class="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-[10px]">YT</span><span class="truncate">Zee Business</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Job News Feed -->
+    <div class="space-y-3">
+      <h2 class="text-lg font-extrabold text-slate-900">Latest India Job-Related News</h2>
+      <div id="jobNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </main>
+
+  <div id="sharedFooter"></div>
+  <script src="shared.js"></script>
+  <script>
+    const LIVE_MIX_HEADLINES = [
+      'Breaking: Railway Recruitment Board & SSC announce fresh All-India vacancy calendar updates for 2026.',
+      'Gujarat Hiring Pulse: Manufacturing, CNC, Sales & IT companies expand recruitment across Rajkot, Ahmedabad & Surat.',
+      'Indian Market: NIFTY 50 & SENSEX stay active with strong momentum in Banking, IT & Auto sectors.',
+      'Forex Update: Traders monitor EUR/USD, GBP/USD, USD/INR and Gold (XAU/USD) ahead of global central bank cues.',
+      'Tech & Startup Hiring: Remote and hybrid software roles grow across Bengaluru, Pune, Hyderabad & Noida.'
+    ];
+    let liveNewsIdx = 0;
+    function updateLiveShortNewsUI() {
+      document.getElementById('liveShortNewsText').textContent = LIVE_MIX_HEADLINES[liveNewsIdx];
+      document.getElementById('liveNewsCounter').textContent = `Headline ${liveNewsIdx + 1} / ${LIVE_MIX_HEADLINES.length}`;
+    }
+    function nextLiveShortNews() { liveNewsIdx = (liveNewsIdx + 1) % LIVE_MIX_HEADLINES.length; updateLiveShortNewsUI(); }
+    function speakCurrentLiveNews() {
+      if (!('speechSynthesis' in window)) return showToast('Audio reader not supported.');
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(LIVE_MIX_HEADLINES[liveNewsIdx]);
+      u.lang = 'en-IN'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+      showToast('🔊 Reading headline aloud...');
+    }
+    function stopSpeakingNews() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+    const JOB_NEWS_ITEMS = [
+      { tag: 'Sarkari Jobs', source: 'NCS / India', title: 'Latest Central & State Government Recruitment Updates 2026', desc: 'Check official Railway, SSC, Bank, Police, and state-level vacancy notifications across India.', url: 'https://www.ncs.gov.in' },
+      { tag: 'Gujarat Hiring', source: 'Job News', title: 'Strong Recruitment Drive in Rajkot, Ahmedabad & Surat Industrial Belts', desc: 'Manufacturing, CNC, Engineering, Sales & Accounts openings see steady growth this quarter.', url: 'https://www.naukri.com' },
+      { tag: 'IT & Freshers', source: 'Tech News', title: 'Top Indian IT & Startup Hiring Trends for Freshers and Experienced Devs', desc: 'AI, Cloud, Full-Stack and Data roles lead hiring demand with hybrid and remote flexibility.', url: 'https://internshala.com' },
+      { tag: 'Exam / Admit Card', source: 'SarkariResult', title: 'Upcoming Competitive Exam Dates, Admit Cards & Answer Keys', desc: 'Stay updated with latest government exam calendars, results, and merit list announcements.', url: 'https://www.sarkariresult.com' },
+      { tag: 'Alerts', source: 'FreeJobAlert', title: 'State-Wise Daily Free Job Alerts (28 States & 8 UTs)', desc: 'Direct state-wise recruitment summaries covering Diploma, ITI, 10th/12th & Graduate roles.', url: 'https://www.freejobalert.com' },
+      { tag: 'Workplace', source: 'Economic Times', title: 'Salary Benchmarks & Career Growth Outlook Across India', desc: 'Sector-wise hiring forecasts and appraisal trends for 2026–2027.', url: 'https://economictimes.indiatimes.com/jobs' }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSharedLayout('news');
+      updateLiveShortNewsUI();
+      setInterval(nextLiveShortNews, 6500);
+      document.getElementById('jobNewsGrid').innerHTML = JOB_NEWS_ITEMS.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="news-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-bold mb-2"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${item.tag}</span><span class="text-slate-400">${item.source}</span></div>
+            <h3 class="font-extrabold text-slate-900 text-sm leading-snug mb-1.5">${item.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="text-xs font-bold text-blue-600 pt-2 border-t border-slate-100">Read Full News ↗</div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
