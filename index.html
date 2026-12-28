@@ -163,16 +163,38 @@
       <button onclick="closeSideMenu()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
     </div>
     <nav class="p-3 space-y-1.5 flex-1 overflow-y-auto">
-      <button onclick="navigateMenu('home')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
-        <span>🏠</span> Home Feed (All Jobs)
+      <div class="px-2 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Main Menu</div>
+      <button onclick="navigateMenu('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+        <span>💼</span> Jobs (All-India Feed)
       </button>
-      <button onclick="navigateMenu('pro')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-amber-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+      <a href="news.html" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+        <span>📰</span> Job News & ePapers
+      </a>
+
+      <!-- Expandable Trading Submenu -->
+      <div>
+        <button onclick="toggleTradingSubmenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-800 font-semibold text-sm flex items-center justify-between">
+          <span class="flex items-center gap-3"><span>📈</span> Trading News & Charts</span>
+          <span id="tradingMenuArrow" class="text-xs text-slate-400 transition-transform">▾</span>
+        </button>
+        <div id="tradingSubmenu" class="hidden pl-7 pr-2 py-1 space-y-1">
+          <a href="forex.html" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 font-semibold text-xs flex items-center gap-2">
+            <span>💱</span> Forex Trading News
+          </a>
+          <a href="indian-trading.html" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 font-semibold text-xs flex items-center gap-2">
+            <span>🇮🇳</span> Indian Trading News
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100 my-2"></div>
+      <button onclick="navigateMenu('pro')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-amber-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
         <span>⭐</span> Premium Jobs
       </button>
-      <button onclick="navigateMenu('post')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-emerald-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+      <button onclick="navigateMenu('post')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
         <span>➕</span> Post a Job (4-Step)
       </button>
-      <button onclick="navigateMenu('saved')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-rose-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+      <button onclick="navigateMenu('saved')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-rose-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
         <span>♥</span> Saved Jobs
       </button>
       <div class="border-t border-slate-100 my-2"></div>
@@ -344,6 +366,14 @@
           <button onclick="setQuickMode('PartTime')" data-mode="PartTime" class="qm-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:border-blue-400 whitespace-nowrap">⏱ Part Time</button>
           <button onclick="setQuickMode('Fresher')" data-mode="Fresher" class="qm-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:border-blue-400 whitespace-nowrap">🎓 Fresher</button>
           <button onclick="setQuickMode('High')" data-mode="High" class="qm-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border bg-white text-amber-800 border-amber-300 hover:border-amber-500 whitespace-nowrap">⭐ Top Pinned</button>
+        </div>
+      </div>
+
+      <!-- Safe Portal-Wise Filter Bar (Text Badges Only - Zero Trademark Risk) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="portalFilterBar"></div>
+        <div class="text-[10px] text-slate-400 mt-1">
+          Disclaimer: ILCV is an independent job aggregator. Portal names belong to their respective owners. Clicking "Apply" redirects directly to the official website.
         </div>
       </div>
 
@@ -851,36 +881,31 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
     const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
     const PAGE_SIZE = 12;
+    const DEFAULT_JOBS = [];
 
     let currentCategory = 'All';
     let currentQuickMode = 'All';
+    let currentPortal = 'All';
     let currentCollar = 'All';
     let currentSubCat = 'All';
     let showOnlySaved = false;
     let visibleLimit = PAGE_SIZE;
 
-    const DEFAULT_JOBS = [
-      {
-        id: 'j1',
-        title: 'Senior CNC & VMC Machine Operator',
-        company: 'Shreeji Precision Engineering',
-        category: 'Manufacturing',
-        location: 'Rajkot, Gujarat',
-        experience: '3-5 Years',
-        salary: '₹28,000 - ₹36,000/mo',
-        collar: 'Blue Collar',
-        benefits: 'Overtime Pay, PF / ESIC, Annual Bonus',
-        desc: 'Operate and program Fanuc CNC/VMC machines for automotive precision components. Day shift with weekly off.',
-        phone: '+91 98250 12345',
-        website: 'https://shreejiprecision.example.com',
-        applied: 42,
-        scam: false,
-        jobType: 'Full Time',
-        workType: 'Work From Office',
-        education: 'ITI / Diploma',
-        createdAt: Date.now() - 2 * 3600 * 1000
-      }
+    const PORTAL_LIST = [
+      'All', 'Naukri', 'Indeed', 'LinkedIn', 'Apna', 'WorkIndia', 'Shine',
+      'Foundit', 'Internshala', 'TimesJobs', 'Glassdoor', 'Wellfound',
+      'Cutshort', 'Hirist', 'QuikrJobs', 'OLX Jobs', 'JobHai',
+      'Freshersworld', 'NCS Portal', 'SarkariResult', 'FreeJobAlert'
     ];
+
+    function renderPortalFilters() {
+      const bar = document.getElementById('portalFilterBar');
+      if (!bar) return;
+      bar.innerHTML = `<span class="text-[11px] font-bold text-slate-400 uppercase whitespace-nowrap mr-1">Portals:</span>` +
+        PORTAL_LIST.map(p =>
+          `<button onclick="currentPortal='${p}';renderPortalFilters();resetPaginationAndRender();" class="px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border transition ${currentPortal === p ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400'}">${p === 'All' ? 'All Portals' : p}</button>`
+        ).join('');
+    }
 
     const COLLAR_SUBCATS = {
       'All': ['All'],
@@ -1019,8 +1044,16 @@
 
     function hideAllViews() {
       ['homeView', 'proJobsView', 'postJobPageView', 'adminDashboardView'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
+    }
+    function toggleTradingSubmenu() {
+      const sub = document.getElementById('tradingSubmenu');
+      const arrow = document.getElementById('tradingMenuArrow');
+      if (!sub) return;
+      sub.classList.toggle('hidden');
+      if (arrow) arrow.style.transform = sub.classList.contains('hidden') ? '' : 'rotate(180deg)';
     }
     function openSideMenu() {
       document.getElementById('sideMenuOverlay').classList.remove('hidden');
@@ -1195,9 +1228,11 @@
       document.getElementById('salaryFilter').value = 'Any';
       currentCategory = 'All';
       currentQuickMode = 'All';
+      currentPortal = 'All';
       showOnlySaved = false;
       visibleLimit = PAGE_SIZE;
       renderCategoryFilters();
+      renderPortalFilters();
       setQuickMode('All');
     }
 
@@ -1247,6 +1282,7 @@
         if (j.status === 'pending') return false;
         if (showOnlySaved && !savedIds.includes(j.id)) return false;
         if (currentCategory !== 'All' && j.category !== currentCategory) return false;
+        if (currentPortal !== 'All' && !(String(j.company || '').toLowerCase().includes(currentPortal.toLowerCase()) || String(j.website || '').toLowerCase().includes(currentPortal.toLowerCase().split(' ')[0]))) return false;
         if (exp !== 'Any' && j.experience !== exp) return false;
         if (loc && !j.location.toLowerCase().includes(loc)) return false;
         if (kw && !(`${j.title} ${j.company} ${j.desc || ''} ${j.category}`.toLowerCase().includes(kw))) return false;
@@ -1347,8 +1383,13 @@
       const job = getJobs().find(j => j.id === id);
       if (!job) return;
       const cleanPhone = extractCleanPhone(job.phone);
+      const cleanDesc = String(job.desc || '')
+        .replace(/Auto-discovered from\s+[^:\n]+:\s*/gi, '')
+        .replace(/Official Job Link from\s+[^:\n]+:\s*/gi, '')
+        .replace(/https?:\/\/\S+/gi, '')
+        .trim() || `Verified opening at ${job.company || 'Official Portal'}. Click "Apply on Official Portal" below to view full details and apply directly.`;
       const box = (label, val, extra = '') => val
-        ? `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 ${extra}"><div class="text-[11px] font-bold text-slate-500 uppercase mb-0.5">${label}</div><div class="text-sm font-medium text-slate-800 whitespace-pre-line">${val}</div></div>`
+        ? `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 ${extra}"><div class="text-[11px] font-bold text-slate-500 uppercase mb-0.5">${label}</div><div class="text-sm font-medium text-slate-800 whitespace-pre-line break-words">${val}</div></div>`
         : '';
 
       const similar = getJobs().filter(j =>
@@ -1389,7 +1430,7 @@
         </div>
         ${box('Designation', job.title)}
         ${box('Job Type / Work Mode', [job.jobType, job.workType, job.education].filter(Boolean).join(' • '))}
-        ${box('Job Description', job.desc)}
+        ${box('Job Description', cleanDesc)}
         ${box('Benefits & Perks', job.benefits, 'bg-blue-50/50 border-blue-100')}
         <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 text-center">
           <div class="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-0.5">Advertisement</div>
@@ -1940,6 +1981,7 @@
       populateCategoryDropdown();
       populateLocationDatalist();
       renderCategoryFilters();
+      renderPortalFilters();
       renderJobs();
       loadJobsFromBackend();
       maybeAskLocation();
