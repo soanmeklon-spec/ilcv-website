@@ -975,6 +975,11 @@
         <div><b class="text-slate-900">1. Acceptance of Terms:</b> By accessing or using India Large Career Vacancy (ILCV), you agree to be bound by these Terms & Conditions and all applicable laws of India.</div>
         <div><b class="text-slate-900">2. Job Aggregator Role:</b> ILCV acts purely as a job discovery portal displaying vacancies collected from public sources and employer submissions. We are not a recruitment agency.</div>
         <div><b class="text-slate-900">3. No Fees Policy:</b> ILCV never charges any fee from job seekers. Never pay money, security deposits, or OTPs to anyone claiming to offer a job.</div>
+        <div class="p-3 border-t border-slate-100 bg-slate-50 flex items-center justify-end">
+        <button onclick="closeTermsModal(); openAdminLogin();" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+          🔒 Admin Login
+        </button>
+      </div>
       </div>
     </div>
   </div>
@@ -2162,6 +2167,11 @@
       document.getElementById('infoModalBody').innerHTML = data.body;
       document.getElementById('infoDetailModal').classList.remove('hidden');
     }
+    function openAdminLogin() {
+  document.getElementById('adminOtpError').classList.add('hidden');
+  document.getElementById('adminOtpInput').value = '';
+  document.getElementById('adminLoginModal').classList.remove('hidden');
+}
     function closeAdminLogin() { document.getElementById('adminLoginModal').classList.add('hidden'); }
 
     function getOrCreateTotpSecret() {
