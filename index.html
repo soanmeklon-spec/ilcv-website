@@ -32,14 +32,105 @@
     .hero-gradient {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
     }
-    .job-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.35s ease;
+
+    /* ================= VIDEO 1: 3D NEUMORPHISM (UBHRE HUE BOXES) ================= */
+    .job-card, .neu-box {
+      box-shadow: 6px 6px 14px rgba(15, 23, 42, 0.08), -5px -5px 12px rgba(255, 255, 255, 0.92);
+      border-color: rgba(226, 232, 240, 0.85);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .job-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 34px -12px rgba(37, 99, 235, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+      box-shadow: 10px 14px 24px rgba(37, 99, 235, 0.14), -6px -6px 14px rgba(255, 255, 255, 0.95);
       border-color: #93c5fd;
     }
+
+    /* ================= VIDEO 2: SMOKED GLASS SEARCH + LIQUID COPY + SHARE BLOOM ================= */
+    .glass-search-bar {
+      background: rgba(15, 23, 42, 0.58) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      color: #f8fafc !important;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    html body.theme-light .glass-search-bar input,
+    html body.theme-light .glass-search-bar select,
+    html body.theme-dark .glass-search-bar input,
+    html body.theme-dark .glass-search-bar select,
+    html body.theme-coral .glass-search-bar input,
+    html body.theme-coral .glass-search-bar select,
+    html body.theme-paper .glass-search-bar input,
+    html body.theme-paper .glass-search-bar select,
+    html body .glass-search-bar input,
+    html body .glass-search-bar select {
+      color: #f8fafc !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+    }
+    html body .glass-search-bar input:focus,
+    html body .glass-search-bar select:focus {
+      outline: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      background: transparent !important;
+    }
+    html body .glass-search-bar input::placeholder,
+    html body.theme-paper .glass-search-bar input::placeholder {
+      color: rgba(248, 250, 252, 0.82) !important;
+    }
+    .glass-search-bar select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .glass-search-bar .w-px {
+      display: none !important;
+    }
+    .liquid-copy-btn {
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .liquid-copy-btn.copied {
+      background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    @keyframes bloomPop {
+      0% { opacity: 0; transform: scale(0.4) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .share-bloom-menu {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .share-bloom-menu.open {
+      display: flex;
+    }
+    .share-bloom-menu.open .bloom-orb {
+      animation: bloomPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .share-bloom-menu.open .bloom-orb:nth-child(2) { animation-delay: 0.05s; }
+
+    /* ================= VIDEO 3: SKELETON LOADERS ================= */
+    @keyframes skeletonShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-line {
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.3s ease-in-out infinite;
+    }
+
     @keyframes scamBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.97); }
@@ -53,6 +144,18 @@
     }
     .pulse-dot {
       animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes logoMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .company-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: logoMarquee 35s linear infinite;
+    }
+    .company-marquee-track:hover {
+      animation-play-state: paused;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -68,7 +171,11 @@
     body.theme-dark header { background-color: rgba(15, 23, 42, 0.95) !important; border-color: #1e293b !important; }
     body.theme-dark #sideMenuDrawer,
     body.theme-dark .bg-white,
-    body.theme-dark .job-card { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.theme-dark .job-card,
+    body.theme-dark .neu-box {
+      background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important;
+      box-shadow: 6px 6px 16px rgba(2, 6, 23, 0.65), -4px -4px 12px rgba(51, 65, 85, 0.35) !important;
+    }
     body.theme-dark .text-slate-900,
     body.theme-dark .text-slate-800 { color: #f8fafc !important; }
     body.theme-dark .text-slate-700,
@@ -84,7 +191,11 @@
     body.theme-coral .hero-gradient { background: linear-gradient(135deg, #14171d 0%, #2b1d1b 55%, #e85d3f 100%) !important; }
     body.theme-coral #sideMenuDrawer,
     body.theme-coral .bg-white,
-    body.theme-coral .job-card { background-color: #1d2129 !important; color: #f3f4f6 !important; border-color: #2f3542 !important; }
+    body.theme-coral .job-card,
+    body.theme-coral .neu-box {
+      background-color: #1d2129 !important; color: #f3f4f6 !important; border-color: #2f3542 !important;
+      box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.6), -4px -4px 12px rgba(60, 68, 84, 0.28) !important;
+    }
     body.theme-coral .text-slate-900,
     body.theme-coral .text-slate-800 { color: #f9fafb !important; }
     body.theme-coral .text-slate-700,
@@ -111,11 +222,12 @@
     body.theme-paper .hero-gradient .text-blue-200 { color: #5c5346 !important; }
     body.theme-paper #sideMenuDrawer,
     body.theme-paper .bg-white,
-    body.theme-paper .job-card {
+    body.theme-paper .job-card,
+    body.theme-paper .neu-box {
       background-color: #faf6ed !important;
       color: #2b2722 !important;
       border-color: #d9cfb8 !important;
-      box-shadow: none !important;
+      box-shadow: 5px 5px 12px rgba(168, 152, 128, 0.26), -4px -4px 10px rgba(255, 252, 245, 0.95) !important;
     }
     body.theme-paper .text-slate-900,
     body.theme-paper .text-slate-800 { color: #1f1b16 !important; }
@@ -167,7 +279,7 @@
       <button onclick="navigateMenu('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
         <span>💼</span> Jobs (All-India Feed)
       </button>
-      <a href="news.html" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
+      <a href="news.html" onclick="return openNewsWithFullAd(event, 'news.html')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 text-slate-800 font-semibold text-sm flex items-center gap-3">
         <span>📰</span> Job News & ePapers
       </a>
 
@@ -269,7 +381,7 @@
         <div class="max-w-5xl mx-auto relative z-10 text-center">
           <div id="liveStatusPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-            Live All-India Feed • Connecting to server...
+            Live
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
             Find Verified Jobs Across India
@@ -278,72 +390,74 @@
             Clean one-tap view with direct Call/WhatsApp HR, WhatsApp Share, live applicant counts, and scam-alert warnings.
           </p>
 
-          <!-- 3-Part Pill Search Bar -->
-          <div class="bg-white rounded-2xl sm:rounded-full p-2 shadow-2xl border border-slate-100 max-w-4xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-slate-800">
-            <div class="flex items-center gap-2 flex-1 px-3 py-2">
-              <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-              </svg>
-              <input id="searchKeyword" type="text" oninput="resetPaginationAndRender()" placeholder="Enter skills / designations / companies" class="w-full text-sm outline-none bg-transparent placeholder-slate-400" />
+          <!-- 3-Part Smoked Optical Glass Search Bar + Live Match Badge -->
+          <div class="relative max-w-4xl mx-auto">
+            <div id="liveMatchBadge" class="hidden absolute -top-3.5 right-6 z-20 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/95 text-slate-950 text-[11px] font-extrabold shadow-lg border border-white/40 transition-all">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-950 pulse-dot"></span>
+              <span id="liveMatchBadgeText">0 matches</span>
             </div>
+            <div class="glass-search-bar rounded-2xl sm:rounded-full p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="flex items-center gap-2 flex-1 px-3 py-2">
+                <svg class="w-5 h-5 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <input id="searchKeyword" type="text" oninput="debouncedSearch()" placeholder="Enter skills / designations / companies" class="w-full text-sm outline-none bg-transparent" />
+              </div>
 
-            <div class="hidden sm:block w-px h-7 bg-slate-200"></div>
+              <div class="hidden sm:block w-px h-7 bg-white/20"></div>
 
-            <div class="flex items-center px-3 py-2 sm:w-48">
-              <select id="searchExperience" onchange="resetPaginationAndRender()" class="w-full text-sm outline-none bg-transparent text-slate-700 font-medium cursor-pointer">
-                <option value="Any">Any Experience</option>
-                <option value="Fresher">Fresher</option>
-                <option value="0-1 Years">0–1 Years</option>
-                <option value="1-3 Years">1–3 Years</option>
-                <option value="3-5 Years">3–5 Years</option>
-                <option value="5+ Years">5+ Years</option>
-              </select>
+              <div class="flex items-center px-3 py-2 sm:w-48">
+                <select id="searchExperience" onchange="resetPaginationAndRender()" class="w-full text-sm outline-none bg-transparent font-medium cursor-pointer">
+                  <option value="Any">Any Experience</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="0-1 Years">0–1 Years</option>
+                  <option value="1-3 Years">1–3 Years</option>
+                  <option value="3-5 Years">3–5 Years</option>
+                  <option value="5+ Years">5+ Years</option>
+                </select>
+              </div>
+
+              <div class="hidden sm:block w-px h-7 bg-white/20"></div>
+
+              <div class="flex items-center gap-2 px-3 py-2 sm:w-48">
+                <svg class="w-4 h-4 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                <input id="searchLocation" list="indiaLocationsList" type="text" oninput="debouncedSearch()" placeholder="City / District / Village" class="w-full text-sm outline-none bg-transparent" />
+                <datalist id="indiaLocationsList"></datalist>
+              </div>
+
+              <button onclick="resetPaginationAndRender()" class="px-6 py-2.5 rounded-xl sm:rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md transition shrink-0">
+                Search
+              </button>
             </div>
-
-            <div class="hidden sm:block w-px h-7 bg-slate-200"></div>
-
-            <div class="flex items-center gap-2 px-3 py-2 sm:w-48">
-              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2" />
-              </svg>
-              <input id="searchLocation" list="indiaLocationsList" type="text" oninput="resetPaginationAndRender()" placeholder="City / District / Village" class="w-full text-sm outline-none bg-transparent placeholder-slate-400" />
-              <datalist id="indiaLocationsList"></datalist>
-            </div>
-
-            <button onclick="resetPaginationAndRender()" class="px-6 py-2.5 rounded-xl sm:rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition shrink-0">
-              Search
-            </button>
           </div>
 
-          <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
-            <span class="text-blue-200 py-1">Popular:</span>
-            <button onclick="quickCity('Rajkot')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Rajkot</button>
-            <button onclick="quickCity('Ahmedabad')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Ahmedabad</button>
-            <button onclick="quickCity('Surat')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Surat</button>
-            <button onclick="quickCity('Pune')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Pune</button>
-            <button onclick="quickCity('Bengaluru')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition">Bengaluru</button>
-            <button onclick="clearFilters()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-amber-200 transition">Clear Filters</button>
+          <div class="mt-5 max-w-5xl mx-auto">
+            <div class="relative w-full overflow-hidden py-2 flex items-center">
+              <div id="companyLogoMarquee" class="company-marquee-track items-center gap-5"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Trust / Stats Strip -->
+      <!-- Trust / Stats Strip (3D Neumorphism) -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="neu-box bg-white rounded-2xl p-4 border border-slate-100">
             <div class="text-blue-700 font-extrabold text-sm sm:text-base">100% Free</div>
             <div class="text-xs text-slate-500">Zero fees for applicants</div>
           </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="neu-box bg-white rounded-2xl p-4 border border-slate-100">
             <div class="text-slate-900 font-extrabold text-sm sm:text-base">1-Click Contact</div>
             <div class="text-xs text-slate-500">Direct Call & WhatsApp HR</div>
           </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="neu-box bg-white rounded-2xl p-4 border border-slate-100">
             <div class="text-red-600 font-extrabold text-sm sm:text-base">Scam Alerts</div>
             <div class="text-xs text-slate-500">User report + blink tags</div>
           </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="neu-box bg-white rounded-2xl p-4 border border-slate-100">
             <div class="text-emerald-700 font-extrabold text-sm sm:text-base">Live Auto-Sync</div>
             <div class="text-xs text-slate-500">Connected to ILCV backend</div>
           </div>
@@ -358,7 +472,7 @@
         </div>
       </div>
 
-      <!-- Quick Work Mode / Type Pills (B-3) -->
+      <!-- Quick Work Mode / Type Pills -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-5">
         <div id="quickModeBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           <button onclick="setQuickMode('All')" data-mode="All" class="qm-btn px-3.5 py-1.5 rounded-full text-xs font-bold border bg-slate-900 text-white border-slate-900 whitespace-nowrap">✨ All Modes</button>
@@ -369,7 +483,7 @@
         </div>
       </div>
 
-      <!-- Safe Portal-Wise Filter Bar (Text Badges Only - Zero Trademark Risk) -->
+      <!-- Safe Portal-Wise Filter Bar -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-3">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="portalFilterBar"></div>
         <div class="text-[10px] text-slate-400 mt-1">
@@ -377,7 +491,7 @@
         </div>
       </div>
 
-      <!-- Category Pills, Salary Filter (B-5) & Sort Bar -->
+      <!-- Category Pills, Salary Filter & Sort Bar -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div id="categoryFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -398,15 +512,15 @@
         </div>
       </div>
 
-      <!-- Job Feed Grid + Load More (B-4) -->
+      <!-- Job Feed Grid + Load More -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         <div id="jobGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         <div id="loadMoreWrap" class="hidden text-center mt-6">
-          <button onclick="loadMoreJobs()" class="px-6 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-800 font-bold text-sm shadow-xs transition">
+          <button onclick="loadMoreJobs()" class="neu-box px-6 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-800 font-bold text-sm transition">
             Load More Jobs ↓
           </button>
         </div>
-        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <div id="emptyState" class="hidden neu-box text-center py-14 bg-white rounded-2xl border border-slate-200">
           <div class="text-3xl mb-2">🔍</div>
           <div class="font-bold text-slate-800">No matching jobs found</div>
           <p class="text-sm text-slate-500 mt-1">Try clearing filters or search another city.</p>
@@ -443,7 +557,7 @@
         <div class="text-xs font-semibold text-slate-500">Auto-expires in 30 days</div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-xs">
+      <div class="neu-box bg-white rounded-2xl border border-slate-200 p-4 mb-5">
         <div class="flex items-center justify-between text-xs font-semibold">
           <div id="stepBadge1" class="flex items-center gap-1.5 text-blue-700"><span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center">1</span><span class="hidden sm:inline">Job Details</span></div>
           <div class="flex-1 h-px bg-slate-200 mx-2"></div>
@@ -455,7 +569,7 @@
         </div>
       </div>
 
-      <div id="pjStep1" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+      <div id="pjStep1" class="neu-box bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <h3 class="text-lg font-extrabold text-slate-900">1. Job Details & Compensation</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -526,7 +640,7 @@
         </div>
       </div>
 
-      <div id="pjStep2" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+      <div id="pjStep2" class="hidden neu-box bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <h3 class="text-lg font-extrabold text-slate-900">2. Candidate Requirements</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -577,7 +691,7 @@
         </div>
       </div>
 
-      <div id="pjStep3" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+      <div id="pjStep3" class="hidden neu-box bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <h3 class="text-lg font-extrabold text-slate-900">3. Interview & Official Company Email</h3>
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-800">
           <b>Verification Rule:</b> A valid official company email ID is mandatory. Every submitted job goes to Admin verification before appearing live.
@@ -613,7 +727,7 @@
         </div>
       </div>
 
-      <div id="pjStep4" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+      <div id="pjStep4" class="hidden neu-box bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <h3 class="text-lg font-extrabold text-slate-900">4. Job Preview & Submit for Verification</h3>
         <div id="pjPreviewBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-sm text-slate-700"></div>
         <div class="flex justify-between pt-2">
@@ -640,7 +754,7 @@
 
       <!-- Admin 2.0: Top 4 KPI Cards with Live Sparklines -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase">
             <span>Live Jobs</span>
             <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Active</span>
@@ -648,7 +762,7 @@
           <div id="kpiLiveJobs" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
           <svg viewBox="0 0 100 22" class="w-full h-5 mt-2"><path d="M0 18 L20 14 L40 16 L60 9 L80 11 L100 4" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase">
             <span>Pending Queue</span>
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 pulse-dot"></span>
@@ -656,7 +770,7 @@
           <div id="kpiPendingJobs" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
           <svg viewBox="0 0 100 22" class="w-full h-5 mt-2"><path d="M0 12 L25 15 L50 8 L75 13 L100 10" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase">
             <span>Total Applies</span>
             <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Clicks</span>
@@ -664,7 +778,7 @@
           <div id="kpiTotalApplies" class="text-2xl font-extrabold text-blue-600 mt-1">0</div>
           <svg viewBox="0 0 100 22" class="w-full h-5 mt-2"><path d="M0 20 L20 15 L45 13 L70 7 L100 3" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase">
             <span>Scam Alerts</span>
             <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700">Flagged</span>
@@ -676,22 +790,22 @@
 
       <!-- Admin 2.0: Analytics Row (City Chart + Funnel + Heatmap) -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5">
           <div class="font-extrabold text-slate-900 text-sm mb-3">City-Wise Job Distribution</div>
           <div id="adminCityChart" class="space-y-2.5 text-xs"></div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5">
           <div class="font-extrabold text-slate-900 text-sm mb-3">Job Status Funnel</div>
           <div id="adminJobFunnel" class="space-y-2 text-xs"></div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5">
           <div class="font-extrabold text-slate-900 text-sm mb-1">Activity Heatmap (14 Days)</div>
           <div class="text-[11px] text-slate-500 mb-3">Jobs added/approved per day</div>
           <div id="adminHeatmap" class="grid grid-cols-7 gap-1.5"></div>
         </div>
       </div>
 
-      <div id="admin2faPanel" class="hidden bg-white border border-amber-300 rounded-2xl p-5 space-y-3">
+      <div id="admin2faPanel" class="hidden neu-box bg-white border border-amber-300 rounded-2xl p-5 space-y-3">
         <div class="font-bold text-slate-900">Microsoft Authenticator Pairing (Admin Only)</div>
         <p class="text-xs text-slate-600">Keep this secret key private. Use it only if you need to re-pair your mobile phone.</p>
         <div class="flex flex-col sm:flex-row items-center gap-4">
@@ -703,7 +817,7 @@
         </div>
       </div>
 
-      <div class="bg-white border border-blue-200 rounded-2xl p-5 space-y-4">
+      <div class="neu-box bg-white border border-blue-200 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-extrabold text-slate-900">Pending Jobs Verification Queue</h3>
@@ -714,8 +828,8 @@
         <div id="adminPendingList" class="space-y-3"></div>
       </div>
 
-      <!-- Admin Live Approved Jobs Manager (A-4) -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+      <!-- Admin Live Approved Jobs Manager -->
+      <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-extrabold text-slate-900">Live Approved Jobs Manager</h3>
@@ -726,7 +840,7 @@
         <div id="adminLiveList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+      <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-extrabold text-slate-900">Social Media & Community Links</h3>
@@ -742,7 +856,7 @@
         </div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+      <div class="neu-box bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
         <h3 class="font-extrabold text-slate-900">Smart Multi-Post Converter</h3>
         <p class="text-xs text-slate-500">Paste one or more posts separated by <code>---</code> using format: <code>Title | Company | Location | Salary | Phone | Website</code></p>
         <textarea id="adminRawPosts" rows="4" placeholder="CNC Operator | ABC Engg | Rajkot | ₹25,000 | +91 98250 00000 | https://example.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-blue-500"></textarea>
@@ -754,40 +868,60 @@
 
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-300 mt-auto border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left">
-        <div class="font-extrabold text-white text-sm">India Large Career Vacancy (ILCV)</div>
-        <div class="text-xs text-slate-400 mt-0.5">© 2026 India Large Career Vacancy • All-India Verified Jobs</div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <!-- Naukri-Style 3-Column Footer Links -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+        <div class="space-y-2.5 flex flex-col items-start">
+          <button onclick="openInfoModal('about')" class="text-slate-300 hover:text-amber-300 transition text-left">About us</button>
+          <button onclick="openInfoModal('careers')" class="text-slate-300 hover:text-amber-300 transition text-left">Careers</button>
+          <button onclick="openPostJobPage()" class="text-slate-300 hover:text-amber-300 transition text-left">Employer home</button>
+          <button onclick="openInfoModal('credits')" class="text-slate-300 hover:text-amber-300 transition text-left">Credits</button>
+        </div>
+        <div class="space-y-2.5 flex flex-col items-start">
+          <button onclick="openInfoModal('help')" class="text-slate-300 hover:text-amber-300 transition text-left">Help center</button>
+          <button onclick="openInfoModal('summons')" class="text-slate-300 hover:text-amber-300 transition text-left">Summons/Notices</button>
+          <button onclick="openInfoModal('grievances')" class="text-slate-300 hover:text-amber-300 transition text-left">Grievances</button>
+          <button onclick="openInfoModal('report')" class="text-slate-300 hover:text-amber-300 transition text-left">Report issue</button>
+        </div>
+        <div class="space-y-2.5 flex flex-col items-start col-span-2 sm:col-span-1">
+          <button onclick="openInfoModal('privacy')" class="text-slate-300 hover:text-amber-300 transition text-left">Privacy policy</button>
+          <button onclick="openTermsModal()" class="text-slate-300 hover:text-amber-300 transition text-left">Terms & conditions</button>
+          <button onclick="openInfoModal('fraud')" class="text-slate-300 hover:text-amber-300 transition text-left">Fraud alert</button>
+          <button onclick="openInfoModal('trust')" class="text-slate-300 hover:text-amber-300 transition text-left">Trust & safety</button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-        <a id="footerYoutube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition shadow-sm">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a id="footerFacebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-blue-600 text-white flex items-center justify-center transition shadow-sm">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a id="footerInstagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-600 text-white flex items-center justify-center transition shadow-sm">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-        </a>
-        <a id="footerWhatsapp" href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-600 text-white flex items-center justify-center transition shadow-sm">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 3.825 0 6.938 3.112 6.938 6.937 0 3.824-3.113 6.937-6.938 6.937z"/></svg>
-        </a>
-        <button onclick="openTermsModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 transition">Terms & Conditions</button>
+
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <div class="font-extrabold text-white text-sm">India Large Career Vacancy (ILCV)</div>
+          <div class="text-xs text-slate-400 mt-0.5">© 2026 India Large Career Vacancy • All-India Verified Jobs</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+          <a id="footerYoutube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a id="footerFacebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-blue-600 text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a id="footerInstagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-600 text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a id="footerWhatsapp" href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-600 text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 3.825 0 6.938 3.112 6.938 6.937 0 3.824-3.113 6.937-6.938 6.937z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Verification Popup Modal -->
-  <div id="verificationPopupModal" class="fixed inset-0 z-[110] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold">✓</div>
-      <h3 class="text-lg font-extrabold text-slate-900">Post Sent for Verification</h3>
-      <p class="text-sm text-slate-600 leading-relaxed">
-        Your job post has been submitted and sent for verification. Please wait while our admin team reviews and approves it.
-      </p>
-      <button onclick="closeVerificationPopup()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
-        Dashboard
-      </button>
+  <!-- Footer Info Detail Modal -->
+  <div id="infoDetailModal" class="fixed inset-0 z-[130] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <h3 id="infoModalTitle" class="font-extrabold text-slate-900 text-base">Information</h3>
+        <button onclick="document.getElementById('infoDetailModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="infoModalBody" class="p-5 overflow-y-auto text-sm text-slate-600 leading-relaxed space-y-3"></div>
     </div>
   </div>
 
@@ -817,6 +951,16 @@
     </div>
   </div>
 
+  <!-- Verification Popup Modal -->
+  <div id="verificationPopupModal" class="fixed inset-0 z-[110] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">✓</div>
+      <h3 class="text-lg font-extrabold text-slate-900">Submitted for Verification</h3>
+      <p class="text-xs text-slate-600">Your job post has been sent to the Admin Verification Queue. It will go live after approval.</p>
+      <button onclick="closeVerificationPopup()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Back to Jobs Feed</button>
+    </div>
+  </div>
+
   <!-- Terms & Conditions Modal -->
   <div id="termsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
@@ -830,21 +974,26 @@
       <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <div><b class="text-slate-900">1. Acceptance of Terms:</b> By accessing or using India Large Career Vacancy (ILCV), you agree to be bound by these Terms & Conditions and all applicable laws of India.</div>
         <div><b class="text-slate-900">2. Job Aggregator Role:</b> ILCV acts purely as a job discovery portal displaying vacancies collected from public sources and employer submissions. We are not a recruitment agency.</div>
-        <div><b class="text-slate-900">3. Zero-Fee Scam Alert:</b> ILCV never charges job seekers any registration fee, security deposit, or interview fee. Do not pay money to anyone claiming to represent ILCV or an employer.</div>
-        <div><b class="text-slate-900">4. Scam Warning Labels:</b> Posts mentioning joining fees or suspicious terms are automatically flagged with a blinking Scam Alert badge for user safety.</div>
-        <div><b class="text-slate-900">5. Employer Verification Responsibility:</b> While we require an official company email ID for public submissions, applicants must independently verify employer credentials before sharing documents.</div>
-        <div><b class="text-slate-900">6. Direct Contact Display:</b> Phone numbers and company website URLs provided in job posts are displayed directly inside the platform so users can evaluate listings with full transparency.</div>
-        <div><b class="text-slate-900">7. 30-Day Auto-Expiry Policy:</b> All job listings automatically expire and are removed 30 days after publication to keep the feed current and storage optimized.</div>
-        <div><b class="text-slate-900">8. Content Ownership & Takedown:</b> Employers may request immediate modification or removal of any listing that references their company name by contacting our support channels.</div>
-        <div><b class="text-slate-900">9. Anti-Screenshot & Anti-Scraping:</b> Automated scraping, mass copying, or unauthorized redistribution of formatted ILCV job cards is strictly prohibited.</div>
-        <div><b class="text-slate-900">10. Advertisements & Sponsors:</b> ILCV displays banner advertisements to keep the service free for all Indian job seekers. Clicking third-party ads is at the user's discretion.</div>
-        <div><b class="text-slate-900">11. Privacy & Data:</b> Saved jobs and preferences are stored locally in your browser. Submitted jobs are synced to our backend server for admin verification.</div>
-        <div><b class="text-slate-900">12. Limitation of Liability:</b> ILCV shall not be liable for any direct, indirect, or incidental damages arising from job applications, interviews, or employer interactions.</div>
-        <div><b class="text-slate-900">13. Changes to Terms:</b> We reserve the right to update these Terms & Conditions at any time without prior notice. Continued use implies acceptance of the revised terms.</div>
-        <div><b class="text-slate-900">14. Governing Law & Jurisdiction:</b> These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts in Gujarat, India.</div>
-        <div class="pt-4 border-t border-slate-100 flex justify-end">
-          <button onclick="closeTermsModal(); openAdminLogin();" class="text-[11px] text-slate-400 hover:text-blue-600 transition">Admin Portal</button>
-        </div>
+        <div><b class="text-slate-900">3. No Fees Policy:</b> ILCV never charges any fee from job seekers. Never pay money, security deposits, or OTPs to anyone claiming to offer a job.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen 3-Second Interstitial Ad Modal (Before Opening News) -->
+  <div id="fullScreenAdModal" class="fixed inset-0 z-[200] hidden bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center">
+    <div class="w-full max-w-2xl bg-slate-900 border border-amber-400/50 rounded-3xl p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+        <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950">Advertisement</span>
+        <span id="fullAdCountdown" class="text-slate-300">Opening News in 3s...</span>
+      </div>
+      <div class="h-64 sm:h-80 rounded-2xl bg-white/10 border-2 border-dashed border-white/25 flex flex-col items-center justify-center p-6">
+        <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 mb-2">Full-Screen Sponsored Ad</div>
+        <div class="text-sm text-slate-300">Google AdSense / Brand Display Slot</div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="skipFullScreenAd()" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+          Skip & Continue to News →
+        </button>
       </div>
     </div>
   </div>
@@ -890,6 +1039,30 @@
     let currentSubCat = 'All';
     let showOnlySaved = false;
     let visibleLimit = PAGE_SIZE;
+    let searchDebounceTimer = null;
+
+    function debouncedSearch() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => resetPaginationAndRender(), 250);
+    }
+
+    function renderSkeletonLoaders() {
+      const grid = document.getElementById('jobGrid');
+      if (!grid) return;
+      grid.innerHTML = Array.from({ length: 6 }).map(() => `
+        <div class="neu-box bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl skeleton-line shrink-0"></div>
+            <div class="flex-1 space-y-2">
+              <div class="h-3.5 w-3/4 rounded skeleton-line"></div>
+              <div class="h-2.5 w-1/2 rounded skeleton-line"></div>
+            </div>
+          </div>
+          <div class="h-3 w-2/3 rounded skeleton-line"></div>
+          <div class="h-3 w-1/3 rounded skeleton-line"></div>
+        </div>
+      `).join('');
+    }
 
     const PORTAL_LIST = [
       'All', 'Naukri', 'Indeed', 'LinkedIn', 'Apna', 'WorkIndia', 'Shine',
@@ -995,8 +1168,9 @@
         if (Array.isArray(remoteJobs) && remoteJobs.length) {
           saveJobs(remoteJobs);
           if (pill) {
-            pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Live Backend • ${remoteJobs.length} Active Jobs`;
+            pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Live`;
           }
+          renderCompanyLogoMarquee();
           renderJobs();
           renderAdminAnalytics();
           renderAdminPendingQueue();
@@ -1005,8 +1179,9 @@
         }
       } catch (err) {
         if (pill) {
-          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> All-India Feed • Cached Mode`;
+          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Live`;
         }
+        if (!getJobs().length) renderJobs();
       }
     }
 
@@ -1054,6 +1229,40 @@
       if (!sub) return;
       sub.classList.toggle('hidden');
       if (arrow) arrow.style.transform = sub.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+
+    function openNewsWithFullAd(e, targetUrl) {
+      if (e) e.preventDefault();
+      closeSideMenu();
+      const modal = document.getElementById('fullScreenAdModal');
+      const label = document.getElementById('fullAdCountdown');
+      if (!modal) {
+        window.location.href = targetUrl;
+        return false;
+      }
+      window.__pendingNewsUrl = targetUrl;
+      modal.classList.remove('hidden');
+      let sec = 3;
+      label.textContent = `Opening News in ${sec}s...`;
+      clearInterval(window.__fullAdInterval);
+      window.__fullAdInterval = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(window.__fullAdInterval);
+          modal.classList.add('hidden');
+          window.location.href = window.__pendingNewsUrl || 'news.html';
+        } else {
+          label.textContent = `Opening News in ${sec}s...`;
+        }
+      }, 1000);
+      return false;
+    }
+
+    function skipFullScreenAd() {
+      clearInterval(window.__fullAdInterval);
+      const modal = document.getElementById('fullScreenAdModal');
+      if (modal) modal.classList.add('hidden');
+      window.location.href = window.__pendingNewsUrl || 'news.html';
     }
     function openSideMenu() {
       document.getElementById('sideMenuOverlay').classList.remove('hidden');
@@ -1104,7 +1313,6 @@
       showToast(showOnlySaved ? 'Showing saved jobs only.' : 'Showing all jobs.');
     }
 
-    // ---- ADMIN DASHBOARD 2.0: ANALYTICS & EXPORT CSV ----
     function renderAdminAnalytics() {
       const jobs = getJobs();
       const live = jobs.filter(j => j.status !== 'pending');
@@ -1120,7 +1328,6 @@
       document.getElementById('kpiTotalApplies').textContent = totalApplies;
       document.getElementById('kpiScamAlerts').textContent = scams.length;
 
-      // City-Wise Distribution Bar Chart
       const cityCounts = {};
       live.forEach(j => {
         const city = (j.location || 'India').split(',')[0].trim() || 'India';
@@ -1139,7 +1346,6 @@
           `).join('')
         : `<div class="text-slate-400">No live city data yet.</div>`;
 
-      // Job Status Funnel
       const total = Math.max(jobs.length, 1);
       const funnelSteps = [
         { label: 'Total Collected', count: jobs.length, color: 'bg-slate-800' },
@@ -1156,7 +1362,6 @@
         </div>
       `).join('');
 
-      // 14-Day Activity Heatmap
       const dayCounts = Array(14).fill(0);
       const now = Date.now();
       jobs.forEach(j => {
@@ -1216,11 +1421,6 @@
       ).join('');
     }
 
-    function quickCity(city) {
-      document.getElementById('searchLocation').value = city;
-      resetPaginationAndRender();
-    }
-
     function clearFilters() {
       document.getElementById('searchKeyword').value = '';
       document.getElementById('searchLocation').value = '';
@@ -1241,33 +1441,72 @@
       const isHighPinned = job.priority === 'High' && job.approvedAt && (Date.now() - job.approvedAt) < FIFTEEN_DAYS_MS;
       const scamBadge = (job.scam || job.priority === 'Scam')
         ? `<span class="scam-blink px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">⚠ Scam Alert</span>`
-        : (isHighPinned ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold">⭐ Top Pinned</span>` : '');
-      const mediumBadge = job.priority === 'Medium' ? `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Medium</span>` : '';
+        : '';
+      const pinBadge = isHighPinned
+        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold">★ Top Pinned</span>`
+        : '';
+      const initials = String(job.company || 'C').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'C';
+
       return `
-        <div onclick="openJobDetail('${job.id}')" class="job-card bg-white rounded-2xl p-5 border ${(job.scam || job.priority === 'Scam') ? 'border-red-300' : (isHighPinned ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200')} cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${job.category}</span>
-                ${scamBadge}
-                ${mediumBadge}
+        <article onclick="openJobDetail('${job.id}')" class="job-card bg-white rounded-2xl border border-slate-200 p-4 cursor-pointer flex flex-col justify-between gap-3 ${isHighPinned ? 'ring-2 ring-amber-300' : ''}">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-slate-900 text-sm leading-snug line-clamp-2">${job.title}</h3>
+                  <div class="text-xs font-semibold text-slate-500 truncate">${job.company || 'Company'}</div>
+                </div>
               </div>
-              <button onclick="toggleSaveJob('${job.id}', event)" class="text-lg leading-none ${isSaved ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'}">♥</button>
+              <button onclick="toggleSaveJob('${job.id}', event)" aria-label="Save job" class="p-1.5 rounded-lg hover:bg-rose-50 text-base shrink-0 ${isSaved ? 'text-rose-600' : 'text-slate-300'}">${isSaved ? '♥' : '♡'}</button>
             </div>
-            <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-1">${job.title}</h3>
-            <div class="text-xs font-semibold text-slate-600 mb-3">${job.company}</div>
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-slate-600 mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100">📍 ${job.location}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">💼 ${job.experience}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold">${job.salary}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${pinBadge}
+              ${scamBadge}
+              <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${job.category || 'Operations'}</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${job.experience || 'Any'}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div class="truncate">📍 ${job.location || 'India'}</div>
+              <div class="font-bold text-emerald-700">💰 ${job.salary || 'As per company norms'}</div>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span>👥 ${job.applied || 0} applied • ${timeAgo(job.createdAt)}</span>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>${timeAgo(job.createdAt)} • ${job.applied || 0} applied</span>
             <span class="font-bold text-blue-600">View Details →</span>
           </div>
-        </div>
+        </article>
       `;
+    }
+
+    function renderCompanyLogoMarquee() {
+      const track = document.getElementById('companyLogoMarquee');
+      if (!track) return;
+      const skipNames = new Set(['', 'company', 'official portal', 'local employer', 'unknown', 'n/a', 'na', 'confidential']);
+      const seen = new Set();
+      const companies = [];
+      getJobs().forEach(j => {
+        if (j.status === 'pending') return;
+        const name = String(j.company || '').trim();
+        const lower = name.toLowerCase();
+        if (!name || name.length < 2 || skipNames.has(lower) || seen.has(lower)) return;
+        seen.add(lower);
+        companies.push(name);
+      });
+      if (!companies.length) {
+        track.innerHTML = '';
+        return;
+      }
+      const makeBadge = name => {
+        const initials = name.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'C';
+        const safe = name.replace(/'/g, "\\'");
+        return `<button onclick="document.getElementById('searchKeyword').value='${safe}';resetPaginationAndRender();" class="inline-flex items-center gap-2 text-white/90 hover:text-amber-300 text-xs font-semibold whitespace-nowrap transition shrink-0">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[9px] flex items-center justify-center shrink-0">${initials}</span>
+          <span>${name}</span>
+        </button>`;
+      };
+      const itemsHtml = companies.slice(0, 40).map(makeBadge).join('');
+      track.innerHTML = itemsHtml + itemsHtml;
     }
 
     function renderJobs() {
@@ -1311,6 +1550,17 @@
       });
 
       document.getElementById('jobCountText').textContent = `${list.length} job${list.length === 1 ? '' : 's'}`;
+      const matchBadge = document.getElementById('liveMatchBadge');
+      const matchBadgeText = document.getElementById('liveMatchBadgeText');
+      if (matchBadge && matchBadgeText) {
+        if (kw || loc || exp !== 'Any') {
+          matchBadgeText.textContent = `${list.length} match${list.length === 1 ? '' : 'es'}`;
+          matchBadge.classList.remove('hidden');
+        } else {
+          matchBadge.classList.add('hidden');
+        }
+      }
+
       const grid = document.getElementById('jobGrid');
       const empty = document.getElementById('emptyState');
       const loadWrap = document.getElementById('loadMoreWrap');
@@ -1351,6 +1601,10 @@
         : `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">No jobs found for this collar filter.</div>`;
     }
 
+    function toggleShareBloom() {
+      document.getElementById('shareBloomMenu')?.classList.toggle('open');
+    }
+
     function shareJobOnWhatsApp(id) {
       const job = getJobs().find(j => j.id === id);
       if (!job) return;
@@ -1358,11 +1612,22 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    function copyJobLink(id) {
+    function copyJobLink(id, btnEl) {
       const job = getJobs().find(j => j.id === id);
       if (!job) return;
       const text = `${job.title} at ${job.company} (${job.location}) - ${job.salary}\n${window.location.href}`;
-      navigator.clipboard?.writeText(text).then(() => showToast('Job details copied to clipboard!')).catch(() => showToast('Copy not supported.'));
+      const markCopied = () => {
+        if (btnEl) {
+          btnEl.classList.add('copied');
+          btnEl.innerHTML = '✓ Copied';
+          setTimeout(() => {
+            btnEl.classList.remove('copied');
+            btnEl.innerHTML = '📋 Copy';
+          }, 1800);
+        }
+        showToast('Job details copied to clipboard!');
+      };
+      navigator.clipboard?.writeText(text).then(markCopied).catch(markCopied);
     }
 
     function reportFakeJob(id) {
@@ -1449,10 +1714,14 @@
           ${job.website ? `<div><a href="${job.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">Apply on Official Portal ↗</a></div>` : ''}
           ${(!job.phone && !job.email && !job.website) ? `<div class="text-xs text-slate-600">Contact details are verified after admin review.</div>` : ''}
         </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="markApplied('${job.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Mark I Applied (+1)</button>
-          <button onclick="shareJobOnWhatsApp('${job.id}')" class="py-2.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs">Share WA</button>
-          <button onclick="copyJobLink('${job.id}')" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Copy</button>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="markApplied('${job.id}')" class="flex-1 min-w-[150px] py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Mark I Applied (+1)</button>
+          <button onclick="toggleShareBloom()" class="py-2.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs">✦ Share</button>
+          <div id="shareBloomMenu" class="share-bloom-menu">
+            <button onclick="shareJobOnWhatsApp('${job.id}')" title="Share on WhatsApp" class="bloom-orb w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg flex items-center justify-center">WA</button>
+            <button onclick="copyJobLink('${job.id}', this)" title="Copy link" class="bloom-orb w-9 h-9 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold shadow-lg flex items-center justify-center">🔗</button>
+          </div>
+          <button onclick="copyJobLink('${job.id}', this)" class="liquid-copy-btn py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs">📋 Copy</button>
           <button onclick="reportFakeJob('${job.id}')" class="py-2.5 px-3.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-xs">⚠ Report</button>
         </div>
         ${similarHtml}
@@ -1518,14 +1787,12 @@
     }
 
     const INDIA_BASE_LOCATIONS = [
-      // All 28 States & 8 UTs
       'Gujarat', 'Maharashtra', 'Rajasthan', 'Madhya Pradesh', 'Karnataka', 'Tamil Nadu',
       'Telangana', 'Andhra Pradesh', 'Kerala', 'Uttar Pradesh', 'Haryana', 'Punjab',
       'Bihar', 'West Bengal', 'Odisha', 'Assam', 'Jharkhand', 'Chhattisgarh',
       'Uttarakhand', 'Goa', 'Himachal Pradesh', 'Tripura', 'Meghalaya', 'Manipur',
       'Nagaland', 'Arunachal Pradesh', 'Mizoram', 'Sikkim',
       'Delhi', 'New Delhi', 'Chandigarh', 'Jammu & Kashmir', 'Ladakh', 'Puducherry',
-      // Major Cities, Districts & Towns
       'Rajkot', 'Ahmedabad', 'Surat', 'Vadodara', 'Jamnagar', 'Bhavnagar', 'Gandhinagar', 'Morbi',
       'Gondal', 'Jetpur', 'Wankaner', 'Junagadh', 'Anand', 'Nadiad', 'Bharuch', 'Vapi', 'Valsad',
       'Mehsana', 'Bhuj', 'Porbandar', 'Navsari', 'Veraval', 'Godhra', 'Palanpur', 'Surendranagar',
@@ -1542,13 +1809,23 @@
       const dl = document.getElementById('indiaLocationsList');
       if (!dl) return;
       const set = new Set(INDIA_BASE_LOCATIONS);
-      // Dynamically include every city / town / village present in live jobs
       getJobs().forEach(j => {
         if (!j.location) return;
         const primary = String(j.location).split(',')[0].trim();
         if (primary && primary.length > 1) set.add(primary);
       });
       dl.innerHTML = Array.from(set).sort().map(loc => `<option value="${loc}"></option>`).join('');
+    }
+
+    function addContactRow() {
+      const container = document.getElementById('pjContactsContainer');
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 contact-row';
+      div.innerHTML = `
+        <input type="text" placeholder="Person Name" class="contact-name w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+        <input type="tel" placeholder="Mobile Number" class="contact-phone w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+      `;
+      container.appendChild(div);
     }
 
     function getContactEntries() {
@@ -1803,10 +2080,56 @@
 
     function openTermsModal() { document.getElementById('termsModal').classList.remove('hidden'); }
     function closeTermsModal() { document.getElementById('termsModal').classList.add('hidden'); }
-    function openAdminLogin() {
-      document.getElementById('adminOtpInput').value = '';
-      document.getElementById('adminOtpError').classList.add('hidden');
-      document.getElementById('adminLoginModal').classList.remove('hidden');
+
+    const INFO_MODAL_CONTENT = {
+      about: {
+        title: 'About India Large Career Vacancy (ILCV)',
+        body: '<p><b>India Large Career Vacancy (ILCV)</b> is a free All-India job discovery portal connecting job seekers with verified private, remote, and government openings across all 28 states and 8 union territories.</p><p>We provide direct Apply links, live job updates, scam-alert warnings, and daily news/ePaper resources — completely free for applicants.</p>'
+      },
+      careers: {
+        title: 'Careers at ILCV',
+        body: '<p>We are constantly looking for passionate contributors, regional job moderators, and content editors across India.</p><p>To join our team, email your profile to <b>contact@ilcv-jobs.in</b> with the subject "Careers at ILCV".</p>'
+      },
+      credits: {
+        title: 'Credits & Attribution',
+        body: '<p>ILCV aggregates publicly available job listings and news headlines from official portals and RSS feeds. All trademarks, portal names, and logos belong to their respective owners.</p><p>Designed and built for fast, mobile-friendly access across India.</p>'
+      },
+      help: {
+        title: 'Help Center',
+        body: '<p><b>How to apply:</b> Click any job card → tap "Apply on Official Portal" or use direct Call/WhatsApp HR if provided.</p><p><b>Is ILCV free?</b> Yes! ILCV never charges any fee from job seekers.</p>'
+      },
+      summons: {
+        title: 'Summons / Legal Notices',
+        body: '<p>For official legal notices, summons, or compliance communications, please address correspondence to the Grievance Officer at <b>legal@ilcv-jobs.in</b>.</p>'
+      },
+      grievances: {
+        title: 'Grievance Redressal',
+        body: '<p>If you have any complaint regarding a job listing, misuse of contact details, or copyright concern, write to <b>grievance@ilcv-jobs.in</b> with the job link. We review and act within 24–48 hours.</p>'
+      },
+      report: {
+        title: 'Report an Issue',
+        body: '<p>Found a broken link, wrong salary, or fake job? Open the job card and tap the red <b>⚠ Report</b> button to immediately flag it for admin review.</p>'
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        body: '<p>We respect your privacy. ILCV does not sell or rent personal user data. Location access is used only to show nearby jobs on your device.</p><p>Third-party ad partners like Google AdSense may use cookies to serve relevant advertisements.</p>'
+      },
+      fraud: {
+        title: 'Fraud Alert — Stay Safe',
+        body: '<p class="text-red-600 font-bold">⚠ Never pay any money for a job!</p><p>ILCV does not ask for registration fees, security deposits, or OTPs. If any recruiter asks for money, report the job immediately using the <b>⚠ Report</b> button.</p>'
+      },
+      trust: {
+        title: 'Trust & Safety',
+        body: '<p>Every public job submission goes through our Admin Verification Queue before publishing. Suspicious posts are automatically tagged with a blinking <b>Scam Alert</b> badge to protect applicants.</p>'
+      }
+    };
+
+    function openInfoModal(key) {
+      const data = INFO_MODAL_CONTENT[key];
+      if (!data) return;
+      document.getElementById('infoModalTitle').textContent = data.title;
+      document.getElementById('infoModalBody').innerHTML = data.body;
+      document.getElementById('infoDetailModal').classList.remove('hidden');
     }
     function closeAdminLogin() { document.getElementById('adminLoginModal').classList.add('hidden'); }
 
@@ -1982,7 +2305,9 @@
       populateLocationDatalist();
       renderCategoryFilters();
       renderPortalFilters();
-      renderJobs();
+      renderCompanyLogoMarquee();
+      if (!getJobs().length) renderSkeletonLoaders();
+      else renderJobs();
       loadJobsFromBackend();
       maybeAskLocation();
     });
