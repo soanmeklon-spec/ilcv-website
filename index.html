@@ -1436,6 +1436,29 @@
       setQuickMode('All');
     }
 
+    function getCompanyDomain(name = '', website = '') {
+      const cleanName = String(name || '').toLowerCase().trim();
+      if (website) {
+        try {
+          const host = new URL(website).hostname.replace(/^www\./i, '');
+          if (!/naukri|indeed|linkedin|apna|workindia|shine|foundit|internshala|timesjobs|glassdoor|adzuna|remotive|arbeitnow|jobicy|google\.com/i.test(host)) {
+            return host;
+          }
+        } catch (e) {}
+      }
+      const slug = cleanName
+        .replace(/\b(pvt\.?|private|ltd\.?|limited|inc\.?|llp|corp\.?|corporation|india|technologies|solutions|services|group|enterprises)\b/gi, '')
+        .replace(/[^a-z0-9]/g, '')
+        .trim();
+      return slug ? `${slug}.com` : '';
+    }
+
+    function getCompanyLogoUrl(name = '', website = '') {
+      const domain = getCompanyDomain(name, website);
+      if (!domain) return '';
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+    }
+
     function buildJobCard(job) {
       const isSaved = getSavedIds().includes(job.id);
       const isHighPinned = job.priority === 'High' && job.approvedAt && (Date.now() - job.approvedAt) < FIFTEEN_DAYS_MS;
@@ -1464,29 +1487,23 @@
               </div>
               <button onclick="toggleSaveJob('${job.id}', event)" aria-label="Save job" class="p-1.5 rounded-lg hover:bg-rose-50 text-base shrink-0 ${isSaved ? 'text-rose-600' : 'text-slate-300'}">${isSaved ? '♥' : '♡'}</button>
             </div>
-    function getCompanyDomain(name = '', website = '') {
-      const cleanName = String(name || '').toLowerCase().trim();
-      // 1. Check website URL first (if it's not a job aggregator)
-      if (website) {
-        try {
-          const host = new URL(website).hostname.replace(/^www\./i, '');
-          if (!/naukri|indeed|linkedin|apna|workindia|shine|foundit|internshala|timesjobs|glassdoor|adzuna|remotive|arbeitnow|jobicy|google\.com/i.test(host)) {
-            return host;
-          }
-        } catch (e) {}
-      }
-      // 2. Smart domain slug from company name (e.g., "Hyatt" -> "hyatt.com")
-      const slug = cleanName
-        .replace(/\b(pvt\.?|private|ltd\.?|limited|inc\.?|llp|corp\.?|corporation|india|technologies|solutions|services|group|enterprises)\b/gi, '')
-        .replace(/[^a-z0-9]/g, '')
-        .trim();
-      return slug ? `${slug}.com` : '';
-    }
-
-    function getCompanyLogoUrl(name = '', website = '') {
-      const domain = getCompanyDomain(name, website);
-      if (!domain) return '';
-      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${pinBadge}
+              ${scamBadge}
+              <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${job.category || 'Operations'}</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${job.experience || 'Any'}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div class="truncate">📍 ${job.location || 'India'}</div>
+              <div class="font-bold text-emerald-700">💰 ${job.salary || 'As per company norms'}</div>
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>${timeAgo(job.createdAt)} • ${job.applied || 0} applied</span>
+            <span class="font-bold text-blue-600">View Details →</span>
+          </div>
+        </article>
+      `;
     }
 
     function renderCompanyLogoMarquee() {
