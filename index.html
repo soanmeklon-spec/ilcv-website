@@ -244,6 +244,23 @@
       background-color: rgba(37, 99, 235, 0.12) !important;
       font-weight: 700 !important;
     }
+    /* ================= HIGH-GRAPHIC PORTAL ANALYTICS CHART ================= */
+.portal-chart-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.v-bar-fill {
+  transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, transform 0.2s ease;
+}
+.v-bar-col:hover .v-bar-fill {
+  filter: brightness(1.25) drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
+  transform: scaleX(1.08);
+}
+.v-bar-col:hover .v-bar-tooltip {
+  opacity: 1;
+  transform: translate(-50%, -4px);
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col theme-paper">
@@ -484,12 +501,34 @@
       </div>
 
       <!-- Safe Portal-Wise Filter Bar -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-3">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="portalFilterBar"></div>
-        <div class="text-[10px] text-slate-400 mt-1">
-          Disclaimer: ILCV is an independent job aggregator. Portal names belong to their respective owners. Clicking "Apply" redirects directly to the official website.
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-5 space-y-3">
+  <div class="neu-box bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+        All Job Portals <span class="text-blue-600">(Click to Filter)</span>
       </div>
+      <button onclick="togglePortalChart()" id="portalChartToggleBtn" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-blue-700 text-amber-300 text-[11px] font-bold transition">
+        📊 Hide Chart
+      </button>
+    </div>
+    <div id="portalFilterBar" class="flex flex-wrap items-center gap-2"></div>
+  </div>
+
+  <div id="portalChartCard" class="portal-chart-card rounded-2xl p-4 text-white space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+        <h3 class="text-xs sm:text-sm font-extrabold tracking-tight">Live Portal Job Chart</h3>
+        <span id="selectedPortalInfo" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-bold">Click any bar to view count</span>
+      </div>
+      <div class="flex items-center gap-2 text-[10px] font-bold">
+        <span id="topPortalBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Top: —</span>
+        <span id="lowPortalBadge" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">Low: —</span>
+      </div>
+    </div>
+    <div id="portalBarChart" class="flex items-end justify-between gap-1.5 sm:gap-2 h-36 pt-6 pb-1 px-1 overflow-x-auto no-scrollbar"></div>
+  </div>
+</div>
 
       <!-- Category Pills, Salary Filter & Sort Bar -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-3">
@@ -1076,14 +1115,103 @@
       'Freshersworld', 'NCS Portal', 'SarkariResult', 'FreeJobAlert'
     ];
 
-    function renderPortalFilters() {
-      const bar = document.getElementById('portalFilterBar');
-      if (!bar) return;
-      bar.innerHTML = `<span class="text-[11px] font-bold text-slate-400 uppercase whitespace-nowrap mr-1">Portals:</span>` +
-        PORTAL_LIST.map(p =>
-          `<button onclick="currentPortal='${p}';renderPortalFilters();resetPaginationAndRender();" class="px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border transition ${currentPortal === p ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400'}">${p === 'All' ? 'All Portals' : p}</button>`
-        ).join('');
-    }
+    function getPortalJobCounts() {
+  const jobs = getJobs().filter(j => j.status !== 'pending');
+  const counts = { All: jobs.length };
+  PORTAL_LIST.slice(1).forEach(p => { counts[p] = 0; });
+  jobs.forEach(j => {
+    const hay = `${j.company || ''} ${j.source || ''} ${j.website || ''}`.toLowerCase();
+    PORTAL_LIST.slice(1).forEach(p => {
+      const key = p.toLowerCase().split(' ')[0];
+      if (hay.includes(key)) counts[p] = (counts[p] || 0) + 1;
+    });
+  });
+  return counts;
+}
+
+function togglePortalChart() {
+  const card = document.getElementById('portalChartCard');
+  const btn = document.getElementById('portalChartToggleBtn');
+  if (!card || !btn) return;
+  const hidden = card.classList.toggle('hidden');
+  btn.textContent = hidden ? '📊 Show Chart' : '📊 Hide Chart';
+}
+
+function selectPortal(portalName) {
+  currentPortal = portalName;
+  renderPortalFiltersAndChart();
+  resetPaginationAndRender();
+  document.getElementById('jobGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function previewPortalCount(name, count) {
+  const info = document.getElementById('selectedPortalInfo');
+  if (info) info.textContent = `${name}: ${count} job${count === 1 ? '' : 's'}`;
+}
+
+function renderPortalFiltersAndChart() {
+  const counts = getPortalJobCounts();
+  const bar = document.getElementById('portalFilterBar');
+  if (bar) {
+    bar.innerHTML = PORTAL_LIST.map(p => {
+      const cnt = counts[p] || 0;
+      const active = currentPortal === p;
+      return `<button onclick="selectPortal('${p}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${active ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50'}">
+        <span>${p === 'All' ? 'All Portals' : p}</span>
+        <span class="px-1.5 rounded-full text-[10px] font-bold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">${cnt}</span>
+      </button>`;
+    }).join('');
+  }
+
+  const chartEl = document.getElementById('portalBarChart');
+  if (!chartEl) return;
+  const sorted = PORTAL_LIST.slice(1)
+    .map(name => ({ name, count: counts[name] || 0 }))
+    .sort((a, b) => b.count - a.count);
+
+  const maxCount = Math.max(1, sorted[0]?.count || 1);
+  const top = sorted[0];
+  const low = sorted[sorted.length - 1];
+  const topEl = document.getElementById('topPortalBadge');
+  const lowEl = document.getElementById('lowPortalBadge');
+  if (topEl) topEl.textContent = `🏆 Top: ${top.name} (${top.count})`;
+  if (lowEl) lowEl.textContent = `📉 Low: ${low.name} (${low.count})`;
+
+  const info = document.getElementById('selectedPortalInfo');
+  if (info) {
+    info.textContent = currentPortal === 'All'
+      ? `All Portals: ${counts.All || 0} jobs`
+      : `${currentPortal}: ${counts[currentPortal] || 0} jobs`;
+  }
+
+  const barColors = [
+    'from-emerald-400 to-cyan-400',
+    'from-blue-500 to-indigo-400',
+    'from-amber-400 to-orange-500',
+    'from-sky-400 to-blue-600'
+  ];
+
+  chartEl.innerHTML = sorted.map((item, idx) => {
+    const pct = item.count > 0 ? Math.max(12, Math.round((item.count / maxCount) * 100)) : 5;
+    const grad = item.count === 0 ? 'from-slate-600 to-slate-700' : barColors[idx % barColors.length];
+    const isActive = currentPortal === item.name;
+    const shortName = item.name.replace(' Portal', '').replace('Result', '').replace('Alert', '');
+    return `
+      <button
+        onclick="selectPortal('${item.name}')"
+        onmouseenter="previewPortalCount('${item.name}', ${item.count})"
+        title="${item.name}: ${item.count} jobs"
+        class="v-bar-col relative flex-1 min-w-[34px] h-full flex flex-col items-center justify-end gap-1 group cursor-pointer focus:outline-none">
+        <span class="v-bar-tooltip opacity-0 pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold whitespace-nowrap shadow-md transition-all z-10">${item.count}</span>
+        <span class="text-[9px] font-bold ${isActive ? 'text-amber-300' : 'text-slate-400 group-hover:text-white'}">${item.count}</span>
+        <div class="w-full max-w-[26px] h-[74px] flex items-end justify-center rounded-t-md bg-white/5 overflow-hidden">
+          <div class="v-bar-fill w-full rounded-t-md bg-gradient-to-t ${grad} ${isActive ? 'ring-2 ring-amber-300' : ''}" style="height: ${pct}%"></div>
+        </div>
+        <span class="text-[8px] sm:text-[9px] font-semibold truncate w-full text-center ${isActive ? 'text-amber-300 font-extrabold' : 'text-slate-300 group-hover:text-white'}">${shortName}</span>
+      </button>
+    `;
+  }).join('');
+}
 
     const COLLAR_SUBCATS = {
       'All': ['All'],
