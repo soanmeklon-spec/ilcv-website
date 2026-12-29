@@ -1163,6 +1163,10 @@ function renderPortalFiltersAndChart() {
     }).join('');
   }
 
+  // Purane calls ko crash hone se rokne ke liye
+function renderPortalFilters() {
+  renderPortalFiltersAndChart();
+}
   const chartEl = document.getElementById('portalBarChart');
   if (!chartEl) return;
   const sorted = PORTAL_LIST.slice(1)
