@@ -1446,13 +1446,17 @@
         ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold">★ Top Pinned</span>`
         : '';
       const initials = String(job.company || 'C').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'C';
+      const logoUrl = getCompanyLogoUrl(job.company, job.website);
 
       return `
         <article onclick="openJobDetail('${job.id}')" class="job-card bg-white rounded-2xl border border-slate-200 p-4 cursor-pointer flex flex-col justify-between gap-3 ${isHighPinned ? 'ring-2 ring-amber-300' : ''}">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+                <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs relative">
+                  <img src="${logoUrl}" alt="${initials}" loading="lazy" class="w-7 h-7 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <span style="display:none" class="w-full h-full bg-slate-900 text-amber-400 font-extrabold text-xs items-center justify-center">${initials}</span>
+                </div>
                 <div class="min-w-0">
                   <h3 class="font-extrabold text-slate-900 text-sm leading-snug line-clamp-2">${job.title}</h3>
                   <div class="text-xs font-semibold text-slate-500 truncate">${job.company || 'Company'}</div>
@@ -1460,23 +1464,29 @@
               </div>
               <button onclick="toggleSaveJob('${job.id}', event)" aria-label="Save job" class="p-1.5 rounded-lg hover:bg-rose-50 text-base shrink-0 ${isSaved ? 'text-rose-600' : 'text-slate-300'}">${isSaved ? '♥' : '♡'}</button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${pinBadge}
-              ${scamBadge}
-              <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${job.category || 'Operations'}</span>
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${job.experience || 'Any'}</span>
-            </div>
-            <div class="text-xs text-slate-600 space-y-1">
-              <div class="truncate">📍 ${job.location || 'India'}</div>
-              <div class="font-bold text-emerald-700">💰 ${job.salary || 'As per company norms'}</div>
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span>${timeAgo(job.createdAt)} • ${job.applied || 0} applied</span>
-            <span class="font-bold text-blue-600">View Details →</span>
-          </div>
-        </article>
-      `;
+    function getCompanyDomain(name = '', website = '') {
+      const cleanName = String(name || '').toLowerCase().trim();
+      // 1. Check website URL first (if it's not a job aggregator)
+      if (website) {
+        try {
+          const host = new URL(website).hostname.replace(/^www\./i, '');
+          if (!/naukri|indeed|linkedin|apna|workindia|shine|foundit|internshala|timesjobs|glassdoor|adzuna|remotive|arbeitnow|jobicy|google\.com/i.test(host)) {
+            return host;
+          }
+        } catch (e) {}
+      }
+      // 2. Smart domain slug from company name (e.g., "Hyatt" -> "hyatt.com")
+      const slug = cleanName
+        .replace(/\b(pvt\.?|private|ltd\.?|limited|inc\.?|llp|corp\.?|corporation|india|technologies|solutions|services|group|enterprises)\b/gi, '')
+        .replace(/[^a-z0-9]/g, '')
+        .trim();
+      return slug ? `${slug}.com` : '';
+    }
+
+    function getCompanyLogoUrl(name = '', website = '') {
+      const domain = getCompanyDomain(name, website);
+      if (!domain) return '';
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
     }
 
     function renderCompanyLogoMarquee() {
@@ -1491,17 +1501,21 @@
         const lower = name.toLowerCase();
         if (!name || name.length < 2 || skipNames.has(lower) || seen.has(lower)) return;
         seen.add(lower);
-        companies.push(name);
+        companies.push({ name, website: j.website || '' });
       });
       if (!companies.length) {
         track.innerHTML = '';
         return;
       }
-      const makeBadge = name => {
+      const makeBadge = ({ name, website }) => {
         const initials = name.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'C';
         const safe = name.replace(/'/g, "\\'");
+        const logoUrl = getCompanyLogoUrl(name, website);
         return `<button onclick="document.getElementById('searchKeyword').value='${safe}';resetPaginationAndRender();" class="inline-flex items-center gap-2 text-white/90 hover:text-amber-300 text-xs font-semibold whitespace-nowrap transition shrink-0">
-          <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[9px] flex items-center justify-center shrink-0">${initials}</span>
+          <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm p-0.5">
+            <img src="${logoUrl}" alt="${initials}" loading="lazy" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <span style="display:none" class="w-full h-full rounded-full bg-amber-400 text-slate-950 font-extrabold text-[9px] items-center justify-center">${initials}</span>
+          </span>
           <span>${name}</span>
         </button>`;
       };
