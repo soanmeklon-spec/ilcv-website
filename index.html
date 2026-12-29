@@ -1114,7 +1114,10 @@
       'Cutshort', 'Hirist', 'QuikrJobs', 'OLX Jobs', 'JobHai',
       'Freshersworld', 'NCS Portal', 'SarkariResult', 'FreeJobAlert'
     ];
-
+    
+    function renderPortalFilters() {
+  renderPortalFiltersAndChart();
+}
     function getPortalJobCounts() {
   const jobs = getJobs().filter(j => j.status !== 'pending');
   const counts = { All: jobs.length };
@@ -1162,11 +1165,7 @@ function renderPortalFiltersAndChart() {
       </button>`;
     }).join('');
   }
-
-  // Purane calls ko crash hone se rokne ke liye
-function renderPortalFilters() {
-  renderPortalFiltersAndChart();
-}
+  
   const chartEl = document.getElementById('portalBarChart');
   if (!chartEl) return;
   const sorted = PORTAL_LIST.slice(1)
@@ -1569,7 +1568,7 @@ function renderPortalFilters() {
       showOnlySaved = false;
       visibleLimit = PAGE_SIZE;
       renderCategoryFilters();
-      renderPortalFilters();
+      renderPortalFiltersAndChart();
       setQuickMode('All');
     }
 
@@ -2477,7 +2476,7 @@ function renderPortalFilters() {
       populateCategoryDropdown();
       populateLocationDatalist();
       renderCategoryFilters();
-      renderPortalFilters();
+      renderPortalFiltersAndChart();
       renderCompanyLogoMarquee();
       if (!getJobs().length) renderSkeletonLoaders();
       else renderJobs();
